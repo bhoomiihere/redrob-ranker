@@ -18,7 +18,7 @@ team_members:
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/BhoomikKaushik/redrob-ranker"
+github_repo: "https://github.com/bhoomiihere/redrob-ranker"
 
 sandbox_link: "https://huggingface.co/spaces/BhoomikKaushik/redrob-ranker"
 
@@ -45,11 +45,15 @@ ai_tools_used:
   - "Claude"
 
 ai_usage_summary: |
-  Used Claude for architectural discussion and code review.
-  No candidate data was fed to any LLM during ranking.
-  The ranking pipeline uses only Python stdlib + numpy + scikit-learn.
-  Zero external API calls during ranking.
-
+  Claude was used only for high-level ideation, architecture discussion,
+  implementation review, and documentation refinement.
+ All ranking logic, feature engineering, weighting strategy, evaluation,
+ integration, and final implementation were independently developed and
+ validated by the participant.
+ No candidate data, resumes, evaluation outputs, or private datasets were
+ shared with any external AI system.
+ The final ranking pipeline executes entirely offline using Python stdlib,
+ numpy, and scikit-learn with zero external API calls during inference.
 # ============================================================================
 # Approach summary
 # ============================================================================
@@ -64,6 +68,7 @@ methodology_summary: |
   near-zero regardless of resume quality. Explicit disqualifiers from the JD
   (consulting-only careers, mismatched title domains) applied as score
   penalties. Runtime: under 2 minutes on CPU, numpy + scikit-learn only.
+  Scoring components are deterministic and auditable with per-candidate score breakdowns.
 
 # ============================================================================
 # Declarations
