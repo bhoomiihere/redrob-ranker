@@ -1,0 +1,76 @@
+# Redrob Hackathon — Submission Metadata
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Bk"
+
+primary_contact:
+  name: "Bhoomi Kaushik"
+  email: "kaushikbhoomi05@gmail.com"
+  phone: "+91-9413468213"
+
+team_members:
+  - name: "Bhoomi Kaushik"
+    email: "kaushikbhoomi05@gmail.com"
+    role: "Solo — ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/BhoomikKaushik/redrob-ranker"
+
+sandbox_link: "https://huggingface.co/spaces/BhoomikKaushik/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local CPU"
+  cpu_cores: 4
+  ram_gb: 8
+  python_version: "3.11.4"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architectural discussion and code review.
+  No candidate data was fed to any LLM during ranking.
+  The ranking pipeline uses only Python stdlib + numpy + scikit-learn.
+  Zero external API calls during ranking.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Hybrid TF-IDF semantic + multi-signal rule-based ranker.
+  TF-IDF (18% weight) catches candidates who describe the right experience
+  in natural language even without exact keyword matches.
+  Four required skill categories (embeddings, vector DB, Python, ranking eval)
+  scored with proficiency/duration/endorsement trust multipliers to stop
+  keyword stuffers. Behavioral engagement signals (11 dimensions) act as
+  a ghost-candidate filter — a 5% recruiter response rate candidate scores
+  near-zero regardless of resume quality. Explicit disqualifiers from the JD
+  (consulting-only careers, mismatched title domains) applied as score
+  penalties. Runtime: under 2 minutes on CPU, numpy + scikit-learn only.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
